@@ -113,11 +113,29 @@ ssh root@${remote_host} "systemctl restart sshd"
 ```bash
 sudo tee -a /etc/ansible/hosts << EOF
 [<hostgroup1>]
-<host-name-1>
+<hostname1>
 
 [<hostgroup2>]
-<host-name-2>
+<hostname2>
+<hostname3>
 EOF
+```
+
+## Add hosts to local known_hosts file
+
+### Adding host using ssh
+
+```bash
+ssh -o StrictHostKeyChecking=no ansible@<hostname1>
+ssh -o StrictHostKeyChecking=no ansible@<hostname2>
+ssh -o StrictHostKeyChecking=no ansible@<hostname3>
+```
+
+### Adding host using ssh-keyscan with unique entries
+
+```bash
+ssh-keygen -R <hostname>,<ip-address>
+ssh-keyscan -H <hostname>,<ip-address> >> ~/.ssh/known_hosts
 ```
 
 ## Verify the connection is established between control node and managed node
