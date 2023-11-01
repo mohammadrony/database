@@ -1,4 +1,4 @@
-# Setup Ansible in control node and 2 managed node in CentOS-9
+# Setup Ansible control node and managed node in CentOS-9
 
 ## Node Naming convention
 

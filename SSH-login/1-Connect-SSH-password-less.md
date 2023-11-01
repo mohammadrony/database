@@ -1,4 +1,4 @@
-# Configure SSH connection without password
+# Configure SSH Connection without password
 
 ## Create new user if you need
 
