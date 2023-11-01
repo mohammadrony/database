@@ -1,6 +1,4 @@
-# Some basic use cases of bash
-
-## Difference of single quotation(') and double quotation(")
+# Use of Single Quotation(') vs Double Quotation(")
 
 Single Quoted(') string refers to the exact quotation value. Such as
 

@@ -2,15 +2,15 @@
 
 ## Linux basics
 
-- [Basic shell](./1-Basic-shell.md)
+- [Use of Single Quotation vs Double Quotation](./Linux-basic/1-Single-vs-double-quotation.md)
 
 ## Remote connection
 
-- [Remote server SSH connection without password](./2-Create-SSH-connection-password-less.md)
-- [EC2 instance SSH connection with new user](./3-EC2-login-non-ec2-user.md)
+- [Configure SSH Connection without password](./SSH-login/1-Connect-SSH-password-less.md)
+- [Setup Ansible control node and managed node in CentOS-9](./SSH-login/2-Ansible-setup-by-SSH-CentOS-9.md)
 
 ## Configuration setup in Linux
 
-- [Prepare environment for ansible control and managed node](./4-Ansible-setup-for-3-node-CentOS-9.md)
+- [Remove Kubernetes Worker Node for VM Environment](./K8s-setup/1-Remove-worker-node.md)
 
 Thank you.
