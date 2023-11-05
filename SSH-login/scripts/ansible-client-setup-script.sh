@@ -17,5 +17,3 @@ cat > /etc/hostname << EOF
 ansible-client
 EOF
 reboot now
-
-
