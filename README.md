@@ -15,7 +15,15 @@
 - [Configure SSH Connection without password](./Linux/ssh/1-Connect-SSH-password-less.md)
 - [Setup Ansible control node and managed node in CentOS-9](./Linux/ssh/2-Ansible-setup-by-SSH-CentOS-9.md)
 
-## Configuring Kubernetes cluster
+## AWS
+
+### Using AWS CLI for describing resources
+
+- [Using Makefile to run list of commands](./AWS/cli/1-EC2-instance-list.md)
+
+## Kubernetes
+
+### Configuring Kubernetes cluster
 
 - [Remove Kubernetes Worker Node for VM Environment](./Kubernetes/1-Remove-worker-node.md)
 
