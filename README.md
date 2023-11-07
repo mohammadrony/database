@@ -2,9 +2,15 @@
 
 ## Linux
 
+### Administrative
+
+- [Network Service and User Management](./Linux/admin/1-Network-service-user-management.md)
+
 ### Basics
 
 - [Use of Single Quotation vs Double Quotation](./Linux/basic/1-Single-vs-double-quotation.md)
+- [Track Working Directory](./Linux/basic/2-Track-working-directory.md)
+- [File Management Commands](./Linux/basic/3-File-management.md)
 
 ### Core concepts
 
