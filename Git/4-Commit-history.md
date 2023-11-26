@@ -5,6 +5,10 @@
 Full commit history
 
 ```bash
+git reflog
+```
+
+```bash
 git log
 ```
 

@@ -30,6 +30,10 @@ git add .
 git commit -m "Commit message." -m "Commit description."
 ```
 
+```bash
+git commit -a -m "Commit message."
+```
+
 ## Add Changes to Previous Commit
 
 ```bash
