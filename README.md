@@ -33,9 +33,10 @@
 
 ## AWS
 
-### Using AWS CLI for describing resources
+### Using AWS CLI for resources
 
-- [Using Makefile to run list of commands](./AWS/cli/1-EC2-instance-list.md)
+- [Commands for EC2 Instance](./AWS/cli/EC2-instances.md)
+- [Commands for Lambda function](./AWS/cli/Lambda-functions.md)
 
 ## Kubernetes
 
