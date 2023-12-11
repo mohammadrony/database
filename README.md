@@ -12,6 +12,7 @@
 - [Track Working Directory](./Linux/basic/2-Track-working-directory.md)
 - [File Management Commands](./Linux/basic/3-File-management.md)
 - [Ubuntu Firewall Configuration](./Linux/basic/4-Ubuntu-firewall.md)
+- [File Archive with tar](./Linux/basic/5-File-archive.md)
 
 ### Core concepts
 
