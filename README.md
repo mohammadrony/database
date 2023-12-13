@@ -4,7 +4,11 @@
 
 ### Administrative
 
-- [Network Service and User Management](./Linux/admin/1-Network-service-user-management.md)
+- [Service and User Management](./Linux/admin/1-Service-and-user-management.md)
+
+### Networking
+
+- [Monitoring Network Connections](./Linux/network/1-Monitor-connections.md)
 
 ### Basics
 
