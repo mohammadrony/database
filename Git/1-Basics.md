@@ -59,5 +59,3 @@ Override commits in remote repository
 ```bash
 git push -f origin main
 ```
-
-Thank you.

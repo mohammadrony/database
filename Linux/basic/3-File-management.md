@@ -5,5 +5,3 @@
 ```bash
 stat <filename>
 ```
-
-Thank you.

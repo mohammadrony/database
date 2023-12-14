@@ -143,5 +143,3 @@ ssh-keyscan -H <hostname>,<ip-address> >> ~/.ssh/known_hosts
 ```bash
 ansible all -m ping
 ```
-
-Thank you.

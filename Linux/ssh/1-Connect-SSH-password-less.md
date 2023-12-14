@@ -55,5 +55,3 @@ ssh root@<remote-host> "echo '${remote_user} ALL=(ALL) NOPASSWD: ALL' > /etc/sud
 ```bash
 ssh <remote-user>@<remote-host>
 ```
-
-Thank you.

@@ -34,5 +34,3 @@ aws ec2 describe-instances \
   --filters Name=instance-state-name,Values=running \
   --region $region --profile lab --output table
 ```
-
-Thank you.

@@ -58,5 +58,3 @@ git merge feature
 git branch -d feature
 git push origin :feature
 ```
-
-Thank you.

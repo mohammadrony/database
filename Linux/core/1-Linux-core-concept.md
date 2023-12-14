@@ -24,5 +24,3 @@
 
    - Install swift-kit
    - Run `fls -m/ -r /dev/sdX`
-
-Thank you.

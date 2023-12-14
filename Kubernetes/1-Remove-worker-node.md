@@ -51,5 +51,3 @@ kubectl get nodes
 ```bash
 kubeadm token create --print-join-command
 ```
-
-Thank you.

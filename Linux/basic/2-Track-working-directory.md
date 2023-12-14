@@ -17,5 +17,3 @@ dirs
 ```bash
 popd
 ```
-
-Thank you.

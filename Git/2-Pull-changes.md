@@ -35,5 +35,3 @@ git config --global pull.rebase true
 ```bash
 git rebase -i
 ```
-
-Thank you.

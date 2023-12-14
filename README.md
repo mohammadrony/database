@@ -4,7 +4,9 @@
 
 ### Administrative
 
-- [Service and User Management](./Linux/admin/1-Service-and-user-management.md)
+- [Resource Monitoring](./Linux/admin/1-Resource-monitoring.md)
+- [User Management](./Linux/admin/2-User-management.md)
+- [Service Management](./Linux/admin/3-Service-management.md)
 
 ### Networking
 
@@ -49,5 +51,3 @@
 ### Configuring Kubernetes cluster
 
 - [Remove Kubernetes Worker Node for VM Environment](./Kubernetes/1-Remove-worker-node.md)
-
-Thank you.

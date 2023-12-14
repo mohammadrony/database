@@ -17,5 +17,3 @@ echo "Hello, ${name}"
 
 > Hello, your-name
 ```
-
-Thank you.

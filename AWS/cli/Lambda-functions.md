@@ -24,5 +24,3 @@ for func in "${functions[@]}"; do
   aws lambda delete-function --region $region --function-name "$func"
 done
 ```
-
-Thank you.

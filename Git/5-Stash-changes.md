@@ -18,5 +18,3 @@ Or
 ```bash
 git stash pop
 ```
-
-Thank you.

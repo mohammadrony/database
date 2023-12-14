@@ -44,5 +44,3 @@ git rebase ab3de6g
 git revert abc456g
 git revert abc456g..HEAD
 ```
-
-Thank you.
