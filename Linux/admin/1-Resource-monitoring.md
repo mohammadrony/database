@@ -9,6 +9,10 @@ ps auxf
 Interactive resource viewer
 
 ```bash
+nmon
+```
+
+```bash
 htop
 ```
 
