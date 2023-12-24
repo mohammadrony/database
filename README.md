@@ -45,6 +45,7 @@
 
 - [Commands for EC2 Instance](./AWS/cli/EC2-instances.md)
 - [Commands for Lambda function](./AWS/cli/Lambda-functions.md)
+- [Configure new IAM profile](./AWS/cli/IAM-profile.md)
 
 ## Kubernetes
 
