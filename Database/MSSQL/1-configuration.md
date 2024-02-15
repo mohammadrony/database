@@ -16,6 +16,12 @@ GO
 Backup database
 
 ```sql
-sqlcmd -S localhost -U 'user' -P 'password' \
+sqlcmd -S localhost -U 'user' -P 'password' -d master \
    -Q "BACKUP DATABASE dbname TO DISK = N'~/backups/dbname.bak' WITH NOFORMAT, NOINIT, NAME = 'dbname-full', SKIP, NOREWIND, NOUNLOAD, STATS = 10"
 ```
+
+Restore database
+
+```sql
+sqlcmd -S localhost -U 'user' -P 'password' -d master \
+   -Q "RESTORE DATABASE dbname FROM DISK='/path/dbname.bak' WITH MOVE 'dbname' TO '/.../mssql/data/dbname.mdf', MOVE 'dbname_log' TO '/.../mssql/data/dbname_log.ldf'"
