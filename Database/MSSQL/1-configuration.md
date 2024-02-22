@@ -1,6 +1,14 @@
-# Configure SQL Server Mirroring
+# Configure SQL Server
+
+## Install mssql-tools
+
+
 
 Connect to database server
+
+```bash
+docker run -it --rm --name mssql-tools mcr.microsoft.com/mssql-tools bash
+```
 
 ```bash
 sqlcmd -C -H ip-address -U login_user -P 'password'
@@ -17,7 +25,7 @@ Backup database
 
 ```sql
 sqlcmd -S localhost -U 'user' -P 'password' -d master \
-   -Q "BACKUP DATABASE dbname TO DISK = N'~/backups/dbname.bak' WITH NOFORMAT, NOINIT, NAME = 'dbname-full', SKIP, NOREWIND, NOUNLOAD, STATS = 10"
+   -Q "BACKUP DATABASE dbname TO DISK = N'/path/dbname.bak' WITH NOFORMAT, NOINIT, NAME = 'dbname-full', SKIP, NOREWIND, NOUNLOAD, STATS = 10"
 ```
 
 Restore database
