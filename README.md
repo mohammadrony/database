@@ -47,6 +47,12 @@
 - [Commands for Lambda function](./AWS/cli/Lambda-functions.md)
 - [Configure new IAM profile](./AWS/cli/IAM-profile.md)
 
+## Docker
+
+### Using Docker from CLI
+
+- [Run Docker containers](./Docker/1-Run-container.md)
+
 ## Kubernetes
 
 ### Configuring Kubernetes cluster

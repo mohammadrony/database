@@ -2,13 +2,33 @@
 
 ## Install mssql-tools
 
+Ubuntu package
 
+```bash
+curl https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc
+```
 
-Connect to database server
+```bash
+curl https://packages.microsoft.com/config/ubuntu/22.04/prod.list | sudo tee /etc/apt/sources.list.d/mssql-release.list
+```
+
+```bash
+sudo apt update
+sudo apt install -y mssql-tools18 unixodbc-dev
+```
+
+```bash
+echo 'export PATH="$PATH:/opt/mssql-tools18/bin"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+Docker image
 
 ```bash
 docker run -it --rm --name mssql-tools mcr.microsoft.com/mssql-tools bash
 ```
+
+Connect to database server
 
 ```bash
 sqlcmd -C -H ip-address -U login_user -P 'password'
@@ -25,7 +45,7 @@ Backup database
 
 ```sql
 sqlcmd -S localhost -U 'user' -P 'password' -d master \
-   -Q "BACKUP DATABASE dbname TO DISK = N'/path/dbname.bak' WITH NOFORMAT, NOINIT, NAME = 'dbname-full', SKIP, NOREWIND, NOUNLOAD, STATS = 10"
+   -Q "BACKUP DATABASE dbname TO DISK = N'/path/' WITH NOFORMAT, INIT, COMPRESSION, NAME = 'dbname-full', SKIP, NOREWIND, NOUNLOAD, STATS = 10"
 ```
 
 Restore database
