@@ -1,5 +1,9 @@
 # SSH known hosts
 
+```bash
+ssh -o StrictHostKeyChecking=no user@host
+```
+
 Add host as known hosts
 
 ```bash
