@@ -1,4 +1,4 @@
-# Configure SQL Server
+# Setup MSSQL client
 
 ## Install mssql-tools
 

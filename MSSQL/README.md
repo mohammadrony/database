@@ -1,4 +1,4 @@
 # Microsoft SQL Database Server
 
-- [Configure SQL Server Mirroring](./1-configuration.md)
+- [Setup MSSQL client](./1-client-setup.md)
 - [Cleanup Database logs](./2-cleanup-log.md)
