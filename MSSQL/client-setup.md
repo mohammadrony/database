@@ -60,7 +60,7 @@ echo 'export PATH="$PATH:/opt/mssql-tools18/bin"' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-Docker image
+Docker
 
 ```bash
 docker run -it --rm --name mssql-tools mcr.microsoft.com/mssql-tools bash
