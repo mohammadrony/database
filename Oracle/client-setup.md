@@ -6,9 +6,58 @@ Download Installer file.
 
 - [Oracle SQL Developer](https://www.oracle.com/database/sqldeveloper/technologies/download/)
 
-Extract Downloaded file.
+### Windows
+
+Download and Extract installation file.
 
 Run `sqldeveloper/sqldeveloper.exe` for installation.
+
+### Ubuntu
+
+Setup Java 11
+
+```bash
+sudo apt install -y openjdk-11-jdk
+sudo update-alternatives --config java
+# Use java 11
+```
+
+```bash
+# Update ~/.bashrc and ~/.zshrc
+export JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64"
+```
+
+Setup installation file.
+
+```bash
+unzip sqldeveloper-...no-jre.zip
+```
+
+```bash
+sudo mv sqldeveloper /opt
+```
+
+```bash
+sudo ln -s /opt/sqldeveloper/sqldeveloper.sh /usr/local/bin/sqldeveloper
+```
+
+Applications menu entry
+
+```bash
+sudo vi /usr/share/applications/sqldeveloper.desktop
+```
+
+```desktop
+[Desktop Entry]
+Name=Oracle SQL Developer
+Comment=SQL Developer from Oracle
+GenericName=SQL Tool
+Exec=/opt/sqldeveloper/sqldeveloper.sh
+Icon=/opt/sqldeveloper/icon.png
+Type=Application
+StartupNotify=true
+Categories=Utility;Oracle;Development;SQL;
+```
 
 ## Connect Oracle Database
 
