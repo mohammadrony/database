@@ -1,4 +1,5 @@
-# Microsoft SQL Database Server
+# Microsoft SQL Database
 
-- [Setup MSSQL client](./1-client-setup.md)
-- [Cleanup Database logs](./2-cleanup-log.md)
+- [MSSQL Database Server Setup](./server-setup.md)
+- [MSSQL Client Setup](./client-setup.md)
+- [Cleanup Database logs](./log-cleanup.md)
