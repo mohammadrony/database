@@ -14,17 +14,18 @@ Run `sqldeveloper/sqldeveloper.exe` for installation.
 
 ### Ubuntu
 
-Setup Java 11
+Use Java 11 and SQL Developer 23
 
 ```bash
 sudo apt install -y openjdk-11-jdk
 sudo update-alternatives --config java
-# Use java 11
+# Select java 11
 ```
 
 ```bash
 # Update ~/.bashrc and ~/.zshrc
-export JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64"
+export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
+export PATH=$PATH:$JAVA_HOME/bin
 ```
 
 Setup installation file.
@@ -35,10 +36,6 @@ unzip sqldeveloper-...no-jre.zip
 
 ```bash
 sudo mv sqldeveloper /opt
-```
-
-```bash
-sudo ln -s /opt/sqldeveloper/sqldeveloper.sh /usr/local/bin/sqldeveloper
 ```
 
 Applications menu entry
