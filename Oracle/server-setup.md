@@ -28,3 +28,13 @@ Open SQL Plus
 
 Username: `sys as sysdba`
 Password: `your-password`
+
+## Uninstall Database
+
+Run the deinstall script
+
+```bash
+ORACLE_HOME=..._db_home
+cd $ORACLE_HOME/deinstall
+./deinstall
+```
