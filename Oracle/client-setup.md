@@ -87,5 +87,9 @@ SELECT * FROM dba_pdbs;
 ```
 
 ```sql
+SELECT name, con_id, open_mode FROM v$pdbs;
+```
+
+```sql
 SELECT * FROM V$VERSION;
 ```
