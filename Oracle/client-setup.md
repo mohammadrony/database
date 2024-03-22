@@ -1,18 +1,18 @@
 # Oracle DB Client Setup
 
-## Install SQL Developer tool
+## SQL Developer
 
 Download Installer file.
 
 - [Oracle SQL Developer](https://www.oracle.com/database/sqldeveloper/technologies/download/)
 
-### Windows
+### Install in Windows
 
 Download and Extract installation file.
 
 Run `sqldeveloper/sqldeveloper.exe` for installation.
 
-### Ubuntu
+### Install in Ubuntu
 
 Use Java 11 and SQL Developer 23
 
@@ -56,7 +56,7 @@ StartupNotify=true
 Categories=Utility;Oracle;Development;SQL;
 ```
 
-## Connect Oracle Database
+### Connect Oracle Database
 
 1. Open SQL Developer
 1. Create a Connection Manually
@@ -69,6 +69,36 @@ Categories=Utility;Oracle;Development;SQL;
 1. Port: `1521`
 1. SID: `orcl`
 1. Test and Connect
+
+## SQL Plus
+
+Download [Oracle Database Client](https://www.oracle.com/database/technologies/oracle19c-linux-downloads.html)
+
+[Installation guide](https://docs.oracle.com/en/database/oracle/oracle-database/21/lacli/running-oui-instant-client.html)
+
+Extract Downloaded file
+
+```bash
+unzip LINUX...._client.zip
+```
+
+Run Installer file with UI
+
+```bash
+cd client && ./runInstaller
+```
+
+Update path environment variable
+
+```bash
+export PATH=/u01/app/oracle/product/.../client_1:$PATH
+```
+
+### Uninstall SQL Plus
+
+```bash
+./runInstaller -deinstall -home /u01/app/oracle/product/.../client_1
+```
 
 ## Useful Commands
 
