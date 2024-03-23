@@ -12,7 +12,24 @@ Download Installer file.
 ### Archive Installation
 
 ```bash
-ulimit -s 10240
+version=19.0.0 # 21.0.0 23.0.0
+```
+
+```bash
+# Update ~/.bashrc and ~/.zshrc
+export ORACLE_BASE=/u01/app/oracle
+export ORACLE_HOME=${ORACLE_BASE}/product/${version}/db_1
+export ORACLE_SID=orcl
+export LD_LIBRARY_PATH=${ORACLE_HOME}/lib:/lib:/usr/lib
+export CLASSPATH=${ORACLE_HOME}/jlib:${ORACLE_HOME}/rdbms/jlib
+export PATH=$PATH:${ORACLE_HOME}/bin
+```
+
+Extract Zip file
+
+```bash
+cd ${ORACLE_HOME}
+unzip -qo LINUX...db_home.zip
 ```
 
 ### RPM-based Installation
@@ -89,12 +106,23 @@ Run `..._db_home/setup.exe` as Administrator with these steps:
 
 ### Test Connection
 
-Commands to connect:
+SQL Plus commands
 
-Open SQL Plus
+```bash
+sqlplus /nolog
+```
 
-Username: `sys as sysdba`
-Password: `your-password`
+```sql
+CONNECT / AS SYSDBA
+```
+
+```sql
+STARTUP
+```
+
+```sql
+SHUTDOWN
+```
 
 ### Uninstall Database
 
