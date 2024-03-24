@@ -32,6 +32,22 @@ cd ${ORACLE_HOME}
 unzip -qo LINUX...db_home.zip
 ```
 
+```bash
+./runInstaller
+```
+
+Start listener
+
+```bash
+lsnrctl start
+```
+
+Stop listener
+
+```bash
+lsnrctl stop
+```
+
 ### RPM-based Installation
 
 Installation

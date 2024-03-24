@@ -58,8 +58,10 @@ wget -O em13300_linux64.bin https://download.oracle.com/otn/linux/oem/13300/em13
 
 ### Using impdp command
 
-```bash
-impdp 'user/password@sid' directory=/path dumpfile=expdp_database.dmp logfile=expdp_database.log full=y;
+Create Backup directory
+
+```sql
+CREATE DIRECTORY DUMP_DIR AS '/backup/path/';
 ```
 
 Grant Permissions to User
@@ -71,30 +73,24 @@ GRANT READ, WRITE ON DIRECTORY DUMP_DIR TO username;
 GRANT DBA TO username;
 ```
 
-Create Backup directory
-
-```sql
-CREATE DIRECTORY DUMP_DIR AS '/backup/path/';
-```
-
 Create data tables
 
 ```sql
 -- SELECT FILE_NAME FROM DBA_DATA_FILES WHERE TABLESPACE_NAME = 'MYDB_DATA';
 -- DROP TABLESPACE MYDB_DATA INCLUDING CONTENTS AND DATAFILES;
 CREATE TABLESPACE MYDB_DATA
-   DATAFILE 'MYDB_DATA.dbf'
-   SIZE 1m
-   AUTOEXTEND ON;
+  DATAFILE 'MYDB_DATA.dbf'
+  SIZE 1m
+  AUTOEXTEND ON;
 ```
 
 ```sql
 -- SELECT FILE_NAME FROM DBA_DATA_FILES WHERE TABLESPACE_NAME = 'MYDB_IDX';
 -- DROP TABLESPACE MYDB_IDX INCLUDING CONTENTS AND DATAFILES;
 CREATE TABLESPACE MYDB_IDX
-   DATAFILE 'MYDB_IDX.dbf'
-   SIZE 1m
-   AUTOEXTEND ON;
+  DATAFILE 'MYDB_IDX.dbf'
+  SIZE 1m
+  AUTOEXTEND ON;
 ```
 
 Import data from file
