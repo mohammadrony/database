@@ -1,5 +1,7 @@
 # Database in Oracle Database
 
+## Create Container Database
+
 [DBCA guide](https://docs.oracle.com/cd/B16254_01/doc/server.102/b14196/install003.htm)
 [guide 2](https://docs.oracle.com/en/database/oracle/oracle-database/19/racpd/create-oracle-rac-database-dbca.html)
 
@@ -10,7 +12,7 @@ version=19 #21 23
 export ORACLE_HOME=/u01/app/oracle/product/${version}.0.0/db_1
 ```
 
-Create Database using following steps:
+Create Container Database using following steps:
 
 - Open Database Configuration Assistant (DBCA)
   - Available command: `dbca`
@@ -57,6 +59,27 @@ Create Database using following steps:
   - Create database
   - Generate database creation scripts
 
+## Create Pluggable Database
+
+Create Database using following steps:
+
+- Open Database Configuration Assistant (DBCA)
+  - Available command: `dbca`
+- Database Operation: Manage Pluggable databases
+- Manage Pluggable Databases: Create a Pluggable database
+- Select Database:
+  - Select a Container database
+  - Enter Username: `system`
+  - Enter Password: `your_password`
+- Create Pluggable Database: Create a new PDB from another PDB
+- PDB Identification:
+  - Pluggable database name: `database_name`
+  - Admin Username: `admin`
+  - Admin Password: `admin_password`
+- Pluggable Database Options: Select PDB storage options
+- Summary Check
+- Monitor Progress Page.
+
 ## Database Status
 
 Check database
@@ -70,23 +93,42 @@ sqlplus / as sysdba
 ```
 
 ```sql
+SHOW PDBS;
+```
+
+```sql
 SELECT NAME, OPEN_MODE, LOG_MODE FROM V$DATABASE;
 ```
 
-```bash
-# vi /u01/app/oracle/product/${version}.0.0/db_1/network/admin/tnsnames.ora
-```
+### Update Database Service Name
 
-Update Service name
+Change Service name
 
 ```sql
 ALTER SYSTEM SET service_names = 'mydb.example.com' SCOPE=both;
 ```
 
-Update Database domain name
+Change Database domain name
 
 ```sql
 ALTER SYSTEM SET db_domain='example.com' scope=spfile; 
+```
+
+Add Database service name in tnsnames
+
+```bash
+vi ${ORACLE_HOME}/network/admin/tnsnames.ora
+```
+
+```ora
+PROD_DB =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = 10.0.0.101)(PORT = 1521))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = prod_db)
+    )
+  )
 ```
 
 Reload changes
@@ -99,13 +141,14 @@ Restart Database commands
 
 ```sql
 SHUTDOWN IMMEDIATE
-```
-
-```SQL
 STARTUP
 ```
 
-Get Updated values
+```bash
+tnsping PROD_DB
+```
+
+Check Updated values
 
 ```sql
 SELECT NAME FROM V$ACTIVE_SERVICES;
