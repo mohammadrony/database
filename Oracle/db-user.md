@@ -48,10 +48,18 @@ List Users
 
 ```sql
 SELECT * FROM DBA_USERS;
+SELECT * FROM DBA_USERS ORDER BY CREATED;
 ```
 
 ```sql
 SELECT * FROM ALL_USERS;
+SELECT * FROM ALL_USERS ORDER BY CREATED;
+```
+
+Current User
+
+```sql
+SELECT * FROM USER_USERS;
 ```
 
 Create User
