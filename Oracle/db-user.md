@@ -1,6 +1,12 @@
 # Oracle Database User Management
 
-## Admin User
+## SQLPlus as Admin
+
+```bash
+sqlplus / as sysdba
+```
+
+## SQL Developer as Admin
 
 Login with SQL Developer
 
@@ -15,6 +21,39 @@ Login with SQL Developer
 - Service name: `orclpdb`
 - Test and Connect
 
+## SQLPlus as User
+
+```sql
+sqlplus username/password@database
+```
+
+## SQL Developer as User
+
+Login with SQL Developer
+
+- Open Oracle SQL Developer
+- New Database Connection
+- Name: `My Oracle DB`
+- Username: *username*
+- Role: `Default`
+- Password: *password*
+- Hostname: *host address*
+- Port: `1521`
+- Service name: `orclpdb`
+- Test and Connect
+
+## SQL commands
+
+List Users
+
+```sql
+SELECT * FROM DBA_USERS;
+```
+
+```sql
+SELECT * FROM ALL_USERS;
+```
+
 Create User
 
 ```sql
@@ -27,17 +66,18 @@ Update User
 ALTER USER username IDENTIFIED BY "password";
 ```
 
-## Regular User
+Update sys password
 
-Login with SQL Developer
+```sql
+ALTER USER SYS IDENTIFIED BY "password";
+ALTER USER SYSTEM IDENTIFIED BY "password";
+```
 
-- Open Oracle SQL Developer
-- New Database Connection
-- Name: `My Oracle DB`
-- Username: *user*
-- Role: `Default`
-- Password: *password*
-- Hostname: *host address*
-- Port: `1521`
-- Service name: `orclpdb`
-- Test and Connect
+See User permissions
+
+```sql
+SELECT * FROM ALL_TAB_PRIVS WHERE GRANTEE = 'USER';
+SELECT * FROM ALL_SYS_PRIVS WHERE GRANTEE = 'USER';
+```
+
+- DB User expiry date?

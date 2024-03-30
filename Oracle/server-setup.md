@@ -18,17 +18,17 @@ version=19.0.0 # 21.0.0 23.0.0
 ```bash
 # Update ~/.bashrc and ~/.zshrc
 export ORACLE_BASE=/u01/app/oracle
-export ORACLE_HOME=${ORACLE_BASE}/product/${version}/db_1
+export ORACLE_HOME=$ORACLE_BASE/product/$version/dbhome_1
 export ORACLE_SID=orcl
-export LD_LIBRARY_PATH=${ORACLE_HOME}/lib:/lib:/usr/lib
-export CLASSPATH=${ORACLE_HOME}/jlib:${ORACLE_HOME}/rdbms/jlib
-export PATH=$PATH:${ORACLE_HOME}/bin
+export LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib
+export CLASSPATH=$ORACLE_HOME/jlib:$ORACLE_HOME/rdbms/jlib
+export PATH=$PATH:$ORACLE_HOME/bin
 ```
 
 Extract Zip file
 
 ```bash
-cd ${ORACLE_HOME}
+cd $ORACLE_HOME
 unzip -qo LINUX...db_home.zip
 ```
 
@@ -101,6 +101,48 @@ sudo yum -y remove oracle-database-ee-${version}c
 
 ```bash
 sudo /etc/init.d/oracledb_ORCLCDB-${version}c delete
+```
+
+### Auto Start in System boot
+
+```bash
+sudo vi /etc/oratab
+```
+
+Update
+
+```bash
+version=19 # 21 23
+ORACLE_SID=orcl
+ORACLE_HOME=/u01/app/oracle/product/$version.0.0/dbhome_1
+sudo sed -i "s#$ORACLE_SID:$ORACLE_HOME:N#$ORACLE_SID:$ORACLE_HOME:Y#" /etc/oratab
+```
+
+Save database state
+
+```bash
+sqlplus / as sysdba
+```
+
+```sql
+ALTER PLUGGABLE DATABASE PDB_NAME OPEN;
+ALTER PLUGGABLE DATABASE PDB_NAME SAVE STATE;
+```
+
+```sql
+ALTER PLUGGABLE DATABASE ALL OPEN;
+```
+
+```sql
+ALTER PLUGGABLE DATABASE PDB_NAME CLOSE IMMEDIATE;
+```
+
+```sql
+ALTER PLUGGABLE DATABASE ALL CLOSE IMMEDIATE;
+```
+
+```sql
+ALTER PLUGGABLE DATABASE ALL SAVE STATE;
 ```
 
 ## Windows

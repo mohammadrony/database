@@ -23,10 +23,10 @@ Create Container Database using following steps:
   - Template name: General Purpose or Transaction Processing
 - Database Identification:
   - Global database name: `database_name`
-  - SID: `database_name`
+  - SID: `database_sid`
   - Create as Container database
   - Number of PDBs: 1
-  - PDB name: `pdb`
+  - PDB name: `database_pdb`
 - Storage Option: Use template file for database storage attribute
 - Fast Recovery (FRA) Option:
   - Recommendation:
@@ -102,6 +102,10 @@ SELECT NAME, OPEN_MODE, LOG_MODE FROM V$DATABASE;
 
 ### Update Database Service Name
 
+```sql
+ALTER PLUGGABLE DATABASE dbname OPEN;
+```
+
 Change Service name
 
 ```sql
@@ -117,7 +121,7 @@ ALTER SYSTEM SET db_domain='example.com' scope=spfile;
 Add Database service name in tnsnames
 
 ```bash
-vi ${ORACLE_HOME}/network/admin/tnsnames.ora
+vi $ORACLE_HOME/network/admin/tnsnames.ora
 ```
 
 ```ora
