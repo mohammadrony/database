@@ -9,15 +9,26 @@ Set Environment variables
 ```bash
 export version=19 #21 23
 export ORACLE_BASE=/u01/app/oracle
-export ORACLE_HOME=$ORACLE_BASE/product/${version}.0.0/db_1
+export ORACLE_HOME=$ORACLE_BASE/product/${version}.0.0/dbhome_1
 export ORACLE_SID=orcl
 export PATH=/usr/sbin:$PATH
 export PATH=$ORACLE_HOME/bin:$PATH 
 export TIMESTAMP=`date +%a%d%b%Y`
 ```
 
+```sql
+CREATE DIRECTORY BACKUP_DIR AS '/backups';
+GRANT READ, WRITE ON DIRECTORY BACKUP_DIR TO username;
+```
+
 ```bash
-expdp 'user/password@sid' dumpfile=expdp_database_${TIMESTAMP}.dmp logfile=expdp_database_${TIMESTAMP}.log schemas=database_schemas compression=all
+sudo mkdir /backups
+sudo chown oracle:oracle /backups
+```
+
+```bash
+expdp 'user/password@sid' dumpfile=expdp_database_${TIMESTAMP}.dmp logfile=expdp_database_${TIMESTAMP}.log schemas=database_schemas compression=all exclude=table:"in ('table_name')"
+# Might need to escape ' " and () with \
 ```
 
 ### Using SQL Developer
@@ -61,8 +72,8 @@ wget -O em13300_linux64.bin https://download.oracle.com/otn/linux/oem/13300/em13
 Create Backup directory
 
 ```sql
-CREATE DIRECTORY DUMP_DIR AS '/backup/path/';
-GRANT READ, WRITE ON DIRECTORY DUMP_DIR TO username;
+CREATE DIRECTORY BACKUP_DIR AS '/backups';
+GRANT READ, WRITE ON DIRECTORY BACKUP_DIR TO username;
 ```
 
 Grant Permissions to User
@@ -102,6 +113,7 @@ DROP TABLESPACE MYDATA INCLUDING CONTENTS AND DATAFILES;
 Import data from file
 
 ```bash
-impdp username/password@MYDB DIRECTORY=DUMP_DIR DUMPFILE=MYDB.dmp LOGFILE=MYDB.log SCHEMAS=SCHEMA_NAME
-impdp username/password@MYDB DIRECTORY=DUMP_DIR DUMPFILE=MYDB.dmp LOGFILE=MYDB.log REMAP_SCHEMA=SOURCE_SCHEMA:DEST_SCHEMA
+impdp username/password@MYDB DIRECTORY=BACKUP_DIR DUMPFILE=MYDB.dmp LOGFILE=MYDB.log SCHEMAS=SCHEMA_NAME
+
+impdp username/password@MYDB DIRECTORY=BACKUP_DIR DUMPFILE=MYDB.dmp LOGFILE=MYDB.log REMAP_SCHEMA=SOURCE_SCHEMA:DEST_SCHEMA
 ```

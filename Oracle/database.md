@@ -9,7 +9,7 @@ Using ORACLE_HOME variable
 
 ```bash
 version=19 #21 23
-export ORACLE_HOME=/u01/app/oracle/product/${version}.0.0/db_1
+export ORACLE_HOME=/u01/app/oracle/product/${version}.0.0/dbhome_1
 ```
 
 Create Container Database using following steps:
