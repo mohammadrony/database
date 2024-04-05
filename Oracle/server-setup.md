@@ -105,6 +105,8 @@ sudo /etc/init.d/oracledb_ORCLCDB-${version}c delete
 
 ### Auto Start in System boot
 
+[Setup guide](https://oracle-base.com/articles/linux/automating-database-startup-and-shutdown-on-linux)
+
 ```bash
 sudo vi /etc/oratab
 ```
@@ -116,6 +118,25 @@ version=19 # 21 23
 ORACLE_SID=orcl
 ORACLE_HOME=/u01/app/oracle/product/$version.0.0/dbhome_1
 sudo sed -i "s#$ORACLE_SID:$ORACLE_HOME:N#$ORACLE_SID:$ORACLE_HOME:Y#" /etc/oratab
+```
+
+```bash
+# Update ~/.bashrc and ~/.zshrc
+export TMP=/tmp
+export TMPDIR=$TMP
+
+version=19 # 21 23
+export ORACLE_HOSTNAME=crvsdb
+export ORACLE_UNQNAME=orcl
+export ORACLE_BASE=/u01/app/oracle
+export ORACLE_HOME=$ORACLE_BASE/product/$version.0.0/dbhome_1
+export ORACLE_SID=orcl
+
+export PATH=/usr/sbin:/usr/local/bin:$PATH
+export PATH=$ORACLE_HOME/bin:$PATH
+
+export LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib
+export CLASSPATH=$ORACLE_HOME/jlib:$ORACLE_HOME/rdbms/jlib
 ```
 
 Save database state
