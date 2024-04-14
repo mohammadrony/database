@@ -105,7 +105,8 @@ sudo /etc/init.d/oracledb_ORCLCDB-${version}c delete
 
 ### Auto Start in System boot
 
-[Setup guide](https://oracle-base.com/articles/linux/automating-database-startup-and-shutdown-on-linux)
+- [Stopping and Starting Oracle Software](https://docs.oracle.com/en/database/oracle/oracle-database/19/unxar/stopping-and-starting-oracle-software.html)
+- [Automating Database Startup and Shutdown on Linux](https://oracle-base.com/articles/linux/automating-database-startup-and-shutdown-on-linux)
 
 ```bash
 sudo vi /etc/oratab
