@@ -1,4 +1,4 @@
-# MSSQL Client Setup
+# SQLCMD Client Setup
 
 ## Install sqlcmd
 

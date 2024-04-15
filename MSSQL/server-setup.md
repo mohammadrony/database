@@ -1,1 +1,1 @@
-# MSSQL Database Server Setup
+# Database Server Setup
