@@ -4,10 +4,12 @@ Alternative to Database Mirroring
 
 ## Create Cluster
 
-Server Manager configuration
-
-- Manage > Install Failover Clustering feature
-- Tools > Failover Cluster Manager
+- Installation
+  - Server Manager > Manage > Feature > Install Failover Clustering
+- Open
+  - Start > Windows Administrative tools > Failover Cluster Manager Or
+  - Server Manager configuration > Tools > Failover Cluster Manager
+- Failover Cluster Manager
   - Install Updates
   - Setup Hostnames
   - Permission denied
@@ -17,22 +19,34 @@ Server Manager configuration
     - Enable `TCP/IP NetBIOS Helper` service
     - Enable `Remote Registry` service
   - Create Static IP for cluster group. [guide](https://www.ge.com/digital/documentation/cimplicity/version10/oxy_ex-2/networking/topics/t_cimplicity_networking_step4_makean_ip_address_availablefora_cluster.html)
+    - Cluster Core Resources
+    - Server Name
+    - Set Static IP
+    - Bring Online
+  - **Configure Cluster Quorum Settings**
 - Restart Server
+
+## SQL Server Configuration Manager
+
+- Select SQL Server Services > SQL Server
+- SQL Server > Properties > Always On Availability Groups > Enable Alway On ...
+- Restart Service
 
 ## Database High Availability
 
 Update permission for Administrator Login
 
-- SSMS > Create login > [HOSTNAME\Administrator]
+- SSMS > Create login > `admin`
 - Set Server Roles: `dbcreator`, `public`, `serveradmin`, `sysadmin`
 - User Mapping: `master`
 
 SSMS configuration
 
 - Always On High Availability
-- New Availability Group
+- New Availability Group Wizard
   - Specify Options
     - Group name
+    - Select Database Level Health Detection
   - Select Database
     - Prerequisites check
   - Specify Replicas
@@ -45,7 +59,8 @@ SSMS configuration
     - Listener
       - DNS Name
       - Port
-      - IP Address
+      - Add IP Address
+      - Set subnet mask
   - Data Synchronization
     - Automatic seeding
   - Validation
