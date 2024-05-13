@@ -69,7 +69,7 @@ docker run -it --rm --name mssql-tools mcr.microsoft.com/mssql-tools bash
 ## Connect Database Server
 
 ```bash
-sqlcmd -C -H ip.address -U user -P 'password'
+sqlcmd -C -S ip.address -U user -P 'password'
 ```
 
 See database version
