@@ -40,6 +40,8 @@ db_user=sa
 db_pass=password
 database=foo
 
-sqlcmd -S ${db_host} -U ${db_user} -P "${db_pass}" -d master \
-  -Q "RESTORE DATABASE ${database} FROM DISK='/data/path/${database}.BAK' WITH MOVE '${database}' TO '/.../mssql/data/${database}.mdf', MOVE '${database}_log' TO '/.../mssql/data/${database}_log.ldf'"
+sqlcmd -C -S ${db_host} -U ${db_user} -P "${db_pass}" -d master \
+-Q "ALTER DATABASE ${database} SET SINGLE_USER WITH ROLLBACK IMMEDIATE
+RESTORE DATABASE ${database} FROM  DISK = N'/var/opt/mssql/data/${database}.BAK' WITH  FILE = 1,  MOVE N'${database}' TO N'/var/opt/mssql/data/${database}.mdf',  MOVE N'${database}_log' TO N'/var/opt/mssql/data/${database}_log.ldf',  NOUNLOAD,  REPLACE,  STATS = 5
+ALTER DATABASE ${database} SET MULTI_USER"
 ```
