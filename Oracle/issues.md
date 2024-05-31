@@ -4,11 +4,11 @@
 
   [64000] [257] ORA-00257: Archiver error. Connect AS SYSDBA only until resolved. Details
 
+### Solution 1: Increase destination file size
+
 ```bash
 sqlplus / as sysdba
 ```
-
-### Solution 1: Increase destination file size
 
 ```sql
 show parameter db_recovery_file_dest_size
