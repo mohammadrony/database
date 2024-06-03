@@ -1,4 +1,4 @@
-# Oracle Database User Management
+# Database User Management
 
 ## SQLPlus as Admin
 
