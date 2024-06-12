@@ -26,3 +26,9 @@ Delete obsolete backups and archived logs based on the retention policy
 ```sql
 DELETE OBSOLETE;
 ```
+
+Catalog recovery
+
+```sql
+CATALOG RECOVERY AREA;
+```
