@@ -1,5 +1,7 @@
 # Find Size of Tables
 
+[How to get the size of all tables in a SQL Server database](https://sentry.io/answers/how-to-get-the-size-of-all-tables-in-a-sql-server-database/)
+
 Find tables and schema size
 
 ```sql
