@@ -1,4 +1,4 @@
-# Table
+# Index
 
 Create index in table
 
