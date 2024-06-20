@@ -1,1 +1,39 @@
 # Database Server Setup
+
+- [Install SQL Server and create a database](https://learn.microsoft.com/en-us/sql/linux/quickstart-install-connect-ubuntu)
+
+Check version
+
+```bash
+dpkg -l | grep -i mssql-server
+```
+
+## SQL Server Quickstart
+
+```bash
+curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+```
+
+```bash
+curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+```
+
+```bash
+sudo apt-get update
+sudo apt-get install -y mssql-server
+```
+
+```bash
+sudo /opt/mssql/bin/mssql-conf setup
+
+# Enter your edition(1-10): 
+# Do you accept the license terms? [Yes/No]:
+# Enter the SQL Server system administrator password:
+# Confirm the SQL Server system administrator password:
+```
+
+```bash
+sudo systemctl status mssql-server
+```
+
+[Disable the sa account as a best practice](https://learn.microsoft.com/en-us/sql/linux/quickstart-install-connect-ubuntu?view=sql-server-ver16&tabs=ubuntu2204#disable-the-sa-account-as-a-best-practice)

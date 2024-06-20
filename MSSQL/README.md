@@ -1,7 +1,7 @@
 # Microsoft SQL Database
 
 - [Server Setup](./server-setup.md)
-- [Client Setup](./client-setup.md)
+- [SQL Server Client Setup](./client-setup.md)
 - [Database User](./db-user.md)
 - [Database and Schema](./database-and-schema.md)
 - [Database Backup and Restore](./backup-and-restore.md)

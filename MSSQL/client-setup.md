@@ -1,4 +1,6 @@
-# SQLCMD Client Setup
+# SQL Server Client Setup
+
+- [Install the SQL Server command-line tools](https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-setup-tools)
 
 ## Install sqlcmd
 
@@ -56,8 +58,12 @@ sudo apt install -y mssql-tools18 unixodbc-dev
 ```
 
 ```bash
-echo 'export PATH="$PATH:/opt/mssql-tools18/bin"' >> ~/.bashrc
-source ~/.bashrc
+# Update ~/.bashrc and ~/.zshrc file.
+echo 'export PATH="$PATH:/opt/mssql-tools18/bin"' >> ~/.zshrc
+```
+
+```bash
+source ~/.zshrc
 ```
 
 Docker
@@ -69,8 +75,10 @@ docker run -it --rm --name mssql-tools mcr.microsoft.com/mssql-tools bash
 ## Connect Database Server
 
 ```bash
-sqlcmd -C -S ip.address -U user -P 'password'
+sqlcmd -C -S IP_ADDRESS -U USER -P 'PASSWORD'
 ```
+
+*Update `IP_ADDRESS`, `USER` and `PASSWORD` with real value.*
 
 See database version
 
