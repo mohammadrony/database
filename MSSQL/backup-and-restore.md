@@ -1,5 +1,11 @@
 # Database Backup and Restore
 
+## Commonly Used Values
+
+Data Directory
+
+- Linux: `/var/opt/mssql/data`
+
 ## Backup Database
 
 Backup cronjob
