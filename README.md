@@ -1,4 +1,5 @@
 # Databases
 
-- [MSSQL](./MSSQL/)
-- [Oracle](./Oracle/)
+- [MSSQL](./mssql/)
+- [Oracle](./oracle/)
+- [PostgreSQL](./postgres/)

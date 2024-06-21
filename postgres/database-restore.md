@@ -1,4 +1,4 @@
-# Restore PostgreSQL database
+# Restore PostgreSQL Database
 
 ## Setup PostgreSQL in Ubuntu
 

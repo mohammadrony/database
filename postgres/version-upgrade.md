@@ -1,6 +1,6 @@
-# Upgrade PostgreSQL cluster version
+# PostgreSQL Version Upgrade
 
-## See available cluster
+## List available cluster
 
 ```bash
 sudo pg_lsclusters
