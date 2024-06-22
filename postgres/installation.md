@@ -25,6 +25,14 @@ max_connections = 100
 port = 5432
 ```
 
+Or
+
+```bash
+sudo sed -i "s/#\(listen_addresses\).*/\1 = '*'/" /etc/postgresql/16/main/postgresql.conf
+```
+
+Restart service
+
 ```bash
 sudo systemctl restart postgresql
 sudo systemctl status postgresql
