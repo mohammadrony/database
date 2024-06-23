@@ -38,7 +38,7 @@ sudo pg_lsclusters
 sudo apt purge postgresql-15 postgresql-client-15
 ```
 
-### PostgreSQL command prompt
+### Postgres command prompt
 
 ```bash
 sudo -i -u postgres
@@ -51,7 +51,7 @@ See database list
 \list
 ```
 
-## Remove Postgresql
+## Remove Postgres
 
 ```bash
 dpkg -l | grep postgres

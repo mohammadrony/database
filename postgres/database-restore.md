@@ -1,6 +1,6 @@
 # Restore PostgreSQL Database
 
-## Setup PostgreSQL in Ubuntu
+## Setup Postgres in Ubuntu
 
 ### Install SSH
 
