@@ -1,6 +1,4 @@
-# Database Logs
-
-## Transaction
+# Transaction Logs
 
 Tools
 
