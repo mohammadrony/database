@@ -28,3 +28,9 @@ ALTER DATABASE database_name OWNER TO user_name;
 GRANT ALL PRIVILEGES ON DATABASE database_name TO user_name;
 GRANT ALL PRIVILEGES ON SCHEMA schema_name TO user_name;
 ```
+
+Connect to database
+
+```psql
+\c database_name;
+```
