@@ -5,6 +5,7 @@
 - [SQL Server Client Setup](./client-setup.md)
 - [Database and Schema](./database-and-schema.md)
 - [Database User](./db-user.md)
+- [Grafana](./grafana.md)
 - [Cleanup Database logs](./log-cleanup.md)
 - [Database Mirroring](./mirroring.md)
 - [Monitoring](./monitoring.md)
