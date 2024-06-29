@@ -64,12 +64,12 @@ sudo pg_lsclusters
 sudo -i -u postgres psql
 ```
 
-```psql
+```sql
 CREATE USER username WITH PASSWORD 'password';
 ALTER USER username WITH SUPERUSER CREATEROLE CREATEDB;
 ```
 
-```psql
+```sql
 CREATE DATABASE database_name;
 ALTER DATABASE database_name OWNER TO username;
 GRANT ALL PRIVILEGES ON DATABASE database_name TO username;
