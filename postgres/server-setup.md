@@ -1,4 +1,4 @@
-# PostgreSQL Installation
+# Server Setup
 
 ## Database setup
 
@@ -11,7 +11,7 @@ sudo apt install -y postgresql-16
 
 ### Update configuration
 
-Allow external server connection
+Allow external application connection
 
 ```bash
 sudo cp /etc/postgresql/16/main/postgresql.conf /etc/postgresql/16/main/postgresql.conf.orig
@@ -29,6 +29,24 @@ Or
 
 ```bash
 sudo sed -i "s/#listen_addresses.*/listen_addresses = '*'/" /etc/postgresql/16/main/postgresql.conf
+```
+
+Allow other external clients
+
+```bash
+sudo cp /etc/postgresql/16/main/pg_hba.conf /etc/postgresql/16/main/pg_hba.conf.orig
+```
+
+```conf
+host     all     all     0.0.0.0/0     md5
+```
+
+Or
+
+```bash
+sudo tee -a /etc/postgresql/16/main/pg_hba.conf << EOF
+host     all     all     0.0.0.0/0     md5
+EOF
 ```
 
 Restart service
@@ -56,4 +74,10 @@ CREATE DATABASE database_name;
 ALTER DATABASE database_name OWNER TO username;
 GRANT ALL PRIVILEGES ON DATABASE database_name TO username;
 \q
+```
+
+### Remove postgresql packages
+
+```bash
+sudo apt purge -y postgresql-16 postgresql-client-16
 ```

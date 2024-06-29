@@ -1,4 +1,4 @@
-# PostgreSQL Version Upgrade
+# Version Upgrade
 
 ## List available cluster
 

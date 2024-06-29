@@ -8,4 +8,4 @@ DB Server
 
 Others
 
-- [Clients](./clients/)
+- [GUI Clients](./gui-clients/)
