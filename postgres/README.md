@@ -2,6 +2,7 @@
 
 - [Backup and Restore](./backup-and-restore.md)
 - [CLI Client](./cli-client.md)
+- [Data Migrate](./data-migrate.md)
 - [Database and User](./database-and-user.md)
 - [Database Connections](./db-connections.md)
 - [Restore Database Files](./restore-db-files.md)

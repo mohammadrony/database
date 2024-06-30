@@ -20,16 +20,17 @@ Running as postgres user
 
 ```bash
 sudo -i -u postgres
+# sudo --login --user postgres
 ```
 
 Command format
 
 ```bash
-PGPASSWORD=PASSWORD psql -h HOST -p PORT -U USERNAME -d DATABASE -w
+PGPASSWORD=PASSWORD psql --host=HOST --port=PORT --username=USERNAME --dbname=DATABASE --no-password
 ```
 
 ```bash
-psql -h HOST -p PORT -U USERNAME -d DATABASE -W
+psql --host=HOST --port=PORT --username=USERNAME --dbname=DATABASE --password
 # Password:
 ```
 
@@ -40,14 +41,14 @@ psql postgresql://USERNAME:PASSWORD@HOST:5432/DATABASE?sslmode=require
 Examples
 
 ```bash
-psql -h localhost -p 5432 -U postgres -d postgres -W
+psql --host=localhost --port=5432 --username=postgres --dbname=postgres --password
 # Password:
 ```
 
 ```bash
-psql -U postgres -d postgres -c 'QUERY'
+psql --username=postgres --dbname=postgres --command='QUERY'
 ```
 
 ```bash
-psql -U postgres -d postgres -f FILENAME
+psql --username=postgres --dbname=postgres --file=FILENAME
 ```
