@@ -53,5 +53,7 @@ Steps
     - Select Principal server port.
     - Connect Mirror server and select listener port.
     - Finish and Start Mirroring
-  - Select High safety without automatic failover (synchronous).
+  - Select Operating mode (Select any of following 2 mode)
+    - High performance (asynchronous).
+    - Select High safety without automatic failover (synchronous).
   - Complete.
