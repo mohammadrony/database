@@ -1,5 +1,12 @@
 # Server Setup
 
+Update following values:
+
+- Username: `user_name`
+- Password: `strong_password`
+- Database: `database_name`
+- Schema: `schema_name`
+
 ## Database setup
 
 ```bash
@@ -65,14 +72,24 @@ sudo -i -u postgres psql
 ```
 
 ```sql
-CREATE USER username WITH PASSWORD 'password';
-ALTER USER username WITH SUPERUSER CREATEROLE CREATEDB;
+CREATE USER user_name WITH PASSWORD 'strong_password';
+ALTER USER user_name WITH SUPERUSER CREATEROLE CREATEDB;
 ```
 
 ```sql
-CREATE DATABASE database_name;
-ALTER DATABASE database_name OWNER TO username;
-GRANT ALL PRIVILEGES ON DATABASE database_name TO username;
+CREATE DATABASE database_name
+  WITH
+  OWNER = user_name
+  ENCODING = 'UTF8'
+  LOCALE_PROVIDER = 'libc'
+  CONNECTION LIMIT = -1
+  IS_TEMPLATE = False;
+```
+
+```sql
+ALTER DATABASE database_name OWNER TO user_name;
+GRANT ALL PRIVILEGES ON DATABASE database_name TO user_name;
+GRANT ALL PRIVILEGES ON SCHEMA schema_name TO user_name;
 \q
 ```
 
