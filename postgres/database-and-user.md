@@ -82,3 +82,9 @@ Delete user
 DROP DATABASE IF EXISTS database_name;
 DROP USER IF EXISTS user_name;
 ```
+
+## Delete Database
+
+```sql
+DROP DATABASE database_name;
+```
