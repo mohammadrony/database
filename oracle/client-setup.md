@@ -6,9 +6,13 @@ Download Installer file.
 
 - [Oracle SQL Developer](https://www.oracle.com/database/sqldeveloper/technologies/download/)
 
+### VS Code Extension
+
+Open [Oracle SQL Developer Extension for VSCode](https://marketplace.visualstudio.com/items?itemName=Oracle.sql-developer) > Install > Add Connections > Save.
+
 ### Install in Windows
 
-Download and Extract installation file.
+[Download](https://download.oracle.com/otn_software/java/sqldeveloper/sqldeveloper-23.1.1.345.2114-x64.zip) and Extract installation file.
 
 Run `sqldeveloper/sqldeveloper.exe` for installation.
 
