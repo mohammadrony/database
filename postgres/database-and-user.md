@@ -12,7 +12,7 @@ Update following values:
 Create database
 
 ```sql
-CREATE DATABASE ffmsdb
+CREATE DATABASE database_name
   WITH
   OWNER = postgres
   ENCODING = 'UTF8'
@@ -33,9 +33,9 @@ List database
 Create user
 
 ```sql
-CREATE USER database_name WITH PASSWORD 'strong_password';
-ALTER USER database_name WITH PASSWORD 'strong_password';
--- ALTER USER database_name WITH SUPERUSER CREATEROLE CREATEDB;
+CREATE USER user_name WITH PASSWORD 'strong_password';
+ALTER USER user_name WITH PASSWORD 'strong_password';
+-- ALTER USER user_name WITH SUPERUSER CREATEROLE CREATEDB;
 ```
 
 Update permission

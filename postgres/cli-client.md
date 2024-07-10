@@ -26,11 +26,11 @@ sudo -i -u postgres
 Command format
 
 ```bash
-PGPASSWORD=PASSWORD psql --host=HOST --port=PORT --username=USERNAME --dbname=DATABASE --no-password
+PGPASSWORD=PASSWORD psql -h HOST -p PORT -U USERNAME -d DATABASE --no-password
 ```
 
 ```bash
-psql --host=HOST --port=PORT --username=USERNAME --dbname=DATABASE --password
+psql -h HOST -p PORT -U USERNAME -d DATABASE --password
 # Password:
 ```
 
@@ -41,14 +41,15 @@ psql postgresql://USERNAME:PASSWORD@HOST:5432/DATABASE?sslmode=require
 Examples
 
 ```bash
-psql --host=localhost --port=5432 --username=postgres --dbname=postgres --password
+psql -h localhost -p 5432 -U postgres -d postgres --password
 # Password:
 ```
 
 ```bash
-psql --username=postgres --dbname=postgres --command='QUERY'
+psql -U postgres -d postgres -c 'QUERY'
+psql -U postgres -d postgres --command='QUERY'
 ```
 
 ```bash
-psql --username=postgres --dbname=postgres --file=FILENAME
+psql -U postgres -d postgres -f FILENAME
 ```
