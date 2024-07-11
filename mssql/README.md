@@ -1,5 +1,6 @@
 # Microsoft SQL Database
 
+- [Hardware](./hardware/)
 - [Always on High Availability](./availability-group.md)
 - [Database Backup and Restore](./backup-and-restore.md)
 - [SQL Server Client Setup](./client-setup.md)
