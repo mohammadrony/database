@@ -90,7 +90,7 @@ sudo yum -y remove oracle-database-preinstall-${version}c
 ```
 
 ```bash
-cd $ORACLE_HOME/bin 
+cd $ORACLE_HOME/bin
 ./dbca
 ./netca
 ```

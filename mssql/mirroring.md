@@ -36,7 +36,7 @@ Steps
   ```
 
 - Restore database in mirror database with **no recovery**.
-  
+
   ```sql
   USE [master]
   GO

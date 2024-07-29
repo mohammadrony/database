@@ -1,6 +1,6 @@
 # Database Backup and Restore
 
-## Export Database
+## Backup Database
 
 ### Using expdp command
 
@@ -12,7 +12,7 @@ export ORACLE_BASE=/u01/app/oracle
 export ORACLE_HOME=$ORACLE_BASE/product/${version}.0.0/dbhome_1
 export ORACLE_SID=orcl
 export PATH=/usr/sbin:$PATH
-export PATH=$ORACLE_HOME/bin:$PATH 
+export PATH=$ORACLE_HOME/bin:$PATH
 export TIMESTAMP=`date +%a%d%b%Y`
 ```
 

@@ -26,7 +26,7 @@ sudo apt-get install -y mssql-server
 ```bash
 sudo /opt/mssql/bin/mssql-conf setup
 
-# Enter your edition(1-10): 
+# Enter your edition(1-10):
 # Do you accept the license terms? [Yes/No]:
 # Enter the SQL Server system administrator password:
 # Confirm the SQL Server system administrator password:

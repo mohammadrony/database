@@ -109,7 +109,7 @@ export PATH=/u01/app/oracle/product/.../client_1:$PATH
 Test connection
 
 ```sql
-SELECT USERNAME FROM ALL_USERS ORDER BY USERNAME; 
+SELECT USERNAME FROM ALL_USERS ORDER BY USERNAME;
 ```
 
 ```sql

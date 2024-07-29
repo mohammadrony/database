@@ -115,7 +115,7 @@ ALTER SYSTEM SET service_names = 'mydb.example.com' SCOPE=both;
 Change Database domain name
 
 ```sql
-ALTER SYSTEM SET db_domain='example.com' scope=spfile; 
+ALTER SYSTEM SET db_domain='example.com' scope=spfile;
 ```
 
 Add Database service name in tnsnames

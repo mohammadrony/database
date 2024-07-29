@@ -31,6 +31,6 @@ sudo apt install -y pgadmin4-desktop
 Install for web mode
 
 ```bash
-sudo apt install -y pgadmin4-web 
+sudo apt install -y pgadmin4-web
 sudo /usr/pgadmin4/bin/setup-web.sh
 ```
