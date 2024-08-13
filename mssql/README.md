@@ -5,6 +5,7 @@
 - [Database Backup and Restore](./backup-and-restore.md)
 - [SQL Server Client Setup](./client-setup.md)
 - [Database and Schema](./database-and-schema.md)
+- [Database Location](./db-location.md)
 - [Database User](./db-user.md)
 - [Grafana](./grafana.md)
 - [Cleanup Database logs](./log-cleanup.md)
