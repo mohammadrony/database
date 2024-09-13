@@ -1,5 +1,7 @@
 # Database Backup and Restore
 
+- [Restore database from database files](./db-location.md#change-location).
+
 ## Commonly Used Values
 
 Data Directory

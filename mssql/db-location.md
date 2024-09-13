@@ -2,7 +2,7 @@
 
 [Listing information about all database files in SQL Server](https://stackoverflow.com/questions/9630279/listing-information-about-all-database-files-in-sql-server)
 
-Database files
+## Get File Status
 
 ```sql
 SELECT
@@ -38,4 +38,42 @@ FROM
      sys.master_files AS mf
      INNER JOIN sys.databases AS db ON
             db.database_id = mf.database_id
+```
+
+## Change Location
+
+detach database files
+
+```sql
+USE master;
+GO
+EXEC sp_detach_db 'DB_NAME', 'true';
+GO
+```
+
+Using available files
+
+```sql
+USE master;
+GO
+CREATE DATABASE DB_NAME ON
+(FILENAME = '/var/opt/mssql/data/DB_NAME.mdf'),
+(FILENAME = '/var/opt/mssql/data/DB_NAME.ldf')
+FOR ATTACH;
+GO
+```
+
+Without log file
+
+```sql
+USE master;
+GO
+CREATE DATABASE DB_NAME ON
+(FILENAME = '/var/opt/mssql/data/DB_NAME.mdf')
+FOR ATTACH;
+GO
+
+ALTER DATABASE DB_NAME
+MODIFY FILE (NAME = DB_NAME, FILENAME = '/var/opt/mssql/data/DB_NAME.ldf');
+GO
 ```
