@@ -58,7 +58,7 @@ USE master;
 GO
 CREATE DATABASE mydb ON
 (FILENAME = '/var/opt/mssql/data/mydb.mdf'),
-(FILENAME = '/var/opt/mssql/data/mydb.ldf')
+(FILENAME = '/var/opt/mssql/data/mydb_log.ldf')
 FOR ATTACH;
 GO
 ```
