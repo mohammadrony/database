@@ -14,7 +14,7 @@ GO
 -- Create database with custom file locations
 -- Default: /var/opt/mssql/data/
 CREATE DATABASE <dbname>
-ON PRIMARY 
+ON PRIMARY
 (
     NAME = <dbname>_dat,
     FILENAME = '/var/opt/mssql/data/<dbname>.mdf',
@@ -22,7 +22,7 @@ ON PRIMARY
     MAXSIZE = UNLIMITED,
     FILEGROWTH = 5MB
 )
-LOG ON 
+LOG ON
 (
     NAME = <dbname>_log,
     FILENAME = '/var/opt/mssql/log/<dbname>_log.ldf',
