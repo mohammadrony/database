@@ -42,17 +42,18 @@ Allow other external clients
 
 ```bash
 sudo cp /etc/postgresql/16/main/pg_hba.conf /etc/postgresql/16/main/pg_hba.conf.orig
+sudo vi /etc/postgresql/16/main/pg_hba.conf
 ```
 
 ```conf
-host     all     all     0.0.0.0/0     md5
+host    all             all             0.0.0.0/0               md5
 ```
 
 Or
 
 ```bash
 sudo tee -a /etc/postgresql/16/main/pg_hba.conf << EOF
-host     all     all     0.0.0.0/0     md5
+host    all             all             0.0.0.0/0               md5
 EOF
 ```
 
