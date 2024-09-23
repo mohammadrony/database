@@ -23,7 +23,7 @@ sudo -i -u postgres
 # sudo --login --user postgres
 ```
 
-Command format
+## Command format
 
 ```bash
 PGPASSWORD=PASSWORD psql -h HOST -p PORT -U USERNAME -d DATABASE --no-password
@@ -38,18 +38,24 @@ psql -h HOST -p PORT -U USERNAME -d DATABASE --password
 psql postgresql://USERNAME:PASSWORD@HOST:5432/DATABASE?sslmode=require
 ```
 
-Examples
+## Usage
+
+Connect to shell
 
 ```bash
 psql -h localhost -p 5432 -U postgres -d postgres --password
 # Password:
 ```
 
-```bash
-psql -U postgres -d postgres -c 'QUERY'
-psql -U postgres -d postgres --command='QUERY'
-```
+Run query command
 
 ```bash
-psql -U postgres -d postgres -f FILENAME
+psql -h localhost -p 5432 -U postgres -d postgres -c 'QUERY'
+psql -h localhost -p 5432 -U postgres -d postgres --command='QUERY'
+```
+
+Run query file
+
+```bash
+psql -h localhost -p 5432 -U postgres -d postgres -f FILENAME
 ```
