@@ -5,7 +5,6 @@
 Change password for `sa` user
 
 ```sql
-GO
 ALTER LOGIN [sa] WITH DEFAULT_DATABASE=[master]
 GO
 USE [master]
