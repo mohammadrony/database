@@ -11,6 +11,7 @@
 - [Grafana](./grafana.md)
 - [Cleanup Database logs](./log-cleanup.md)
 - [Database Mirroring](./mirroring.md)
+- [RDS Backup and Restore](./rds-backup-restore.md)
 - [Database Replication](./replication.md)
 - [Server Setup](./server-setup.md)
 - [Slow Running Query](./slow-running-query.md)
