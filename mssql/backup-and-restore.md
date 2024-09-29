@@ -54,3 +54,16 @@ sqlcmd -C -S ${db_host} -U ${db_user} -P "${db_pass}" -d master \
 RESTORE DATABASE ${database} FROM  DISK = N'${db_path}/${database}.BAK' WITH  FILE = 1,  MOVE N'${database}' TO N'${db_path}/${database}.mdf',  MOVE N'${database}_log' TO N'${db_path}/${database}_log.ldf',  NOUNLOAD,  REPLACE,  STATS = 5
 ALTER DATABASE ${database} SET MULTI_USER"
 ```
+
+## Monitor Progress
+
+Backup and restore progress
+
+```sql
+SELECT 
+   session_id as SPID, command, a.text AS Query, start_time, percent_complete,
+   dateadd(second,estimated_completion_time/1000, getdate()) as estimated_completion_time
+FROM sys.dm_exec_requests r 
+   CROSS APPLY sys.dm_exec_sql_text(r.sql_handle) a 
+WHERE r.command in ('BACKUP DATABASE','RESTORE DATABASE') 
+```
