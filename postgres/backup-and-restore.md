@@ -14,7 +14,18 @@ pg_dump -h HOST -p PORT -U USERNAME -f FILENAME DATABASE -Fc --password
 Example
 
 ```bash
+# custom format
 pg_dump -U postgres -f FILENAME.dump DATABASE -Fc
+```
+
+```bash
+# tar format
+pg_dump -U postgres -f FILENAME.tar DATABASE -Ft
+```
+
+```bash
+# no password
+pg_dump -U postgres -f FILENAME.tar DATABASE -w -Ft
 ```
 
 Backup command
@@ -26,9 +37,9 @@ USERNAME=postgres
 PASSWORD='your_password'
 DATABASE=mydb
 TIMESTAMP=`date +%d-%b-%Y`
-FILENAME=${DATABASE}-${TIMESTAMP}.dump
+FILENAME=${DATABASE}-${TIMESTAMP}.tar
 
-PGPASSWORD=${PASSWORD} pg_dump -h ${HOST} -p ${PORT} -U ${USERNAME} -f ${FILENAME} ${DATABASE} --no-password -Fc
+PGPASSWORD=${PASSWORD} pg_dump -h ${HOST} -p ${PORT} -U ${USERNAME} -f ${FILENAME} ${DATABASE} --no-password -Ft
 ```
 
 ## Restore Database
@@ -51,7 +62,7 @@ pg_restore --help
 Example
 
 ```bash
-pg_restore -d mydb -U postgres -C mydb.dump
+pg_restore -d mydb -U postgres -C mydb.tar
 ```
 
 Restore command
@@ -62,7 +73,7 @@ PORT=5432
 USERNAME=postgres
 PASSWORD='your_password'
 DATABASE=mydb
-FILENAME=${DATABASE}.dump
+FILENAME=${DATABASE}.tar
 
 PGPASSWORD=${PASSWORD} pg_restore -h ${HOST} -p ${PORT} -U ${USERNAME} -d ${DATABASE} -C ${FILENAME} --no-password
 ```
