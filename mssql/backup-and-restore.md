@@ -48,10 +48,11 @@ database=foo
 db_user=sa
 db_pass=password
 db_path=/var/opt/mssql/data
+backup_path=/var/opt/mssql/backups
 
 sqlcmd -C -S ${db_host} -U ${db_user} -P "${db_pass}" -d master \
 -Q "ALTER DATABASE ${database} SET SINGLE_USER WITH ROLLBACK IMMEDIATE
-RESTORE DATABASE ${database} FROM  DISK = N'${db_path}/${database}.BAK' WITH  FILE = 1,  MOVE N'${database}' TO N'${db_path}/${database}.mdf',  MOVE N'${database}_log' TO N'${db_path}/${database}_log.ldf',  NOUNLOAD,  REPLACE,  STATS = 5
+RESTORE DATABASE ${database} FROM  DISK = N'${backup_path}/${database}.BAK' WITH  FILE = 1,  MOVE N'${database}' TO N'${db_path}/${database}.mdf',  MOVE N'${database}_log' TO N'${db_path}/${database}_log.ldf',  NOUNLOAD,  REPLACE,  STATS = 5
 ALTER DATABASE ${database} SET MULTI_USER"
 ```
 
