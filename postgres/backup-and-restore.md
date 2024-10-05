@@ -33,13 +33,26 @@ Backup command
 ```bash
 HOST=127.0.0.1
 PORT=5432
+DATABASE=mydb
 USERNAME=postgres
 PASSWORD='your_password'
-DATABASE=mydb
-TIMESTAMP=`date +%d-%b-%Y`
-FILENAME=${DATABASE}-${TIMESTAMP}.tar
+FILENAME=${DATABASE}.tar
 
 PGPASSWORD=${PASSWORD} pg_dump -h ${HOST} -p ${PORT} -U ${USERNAME} -f ${FILENAME} ${DATABASE} --no-password -Ft
+```
+
+Backup script
+
+```bash
+DATABASE=mydb
+USERNAME=postgres
+BACKUP_DIR=/backups/db
+POSTGRES_HOME=/var/lib/postgresql
+TIMESTAMP=`date +%d%m%y_%H%M`
+FILENAME=${DATABASE}-${TIMESTAMP}.tar
+
+su ${USERNAME} bash -c "pg_dump -f ${POSTGRES_HOME}/${FILENAME} ${DATABASE} --no-password -Ft"
+mv ${POSTGRES_HOME}/${FILENAME} $BACKUP_DIR
 ```
 
 ## Restore Database
@@ -70,9 +83,9 @@ Restore command
 ```bash
 HOST=127.0.0.1
 PORT=5432
+DATABASE=mydb
 USERNAME=postgres
 PASSWORD='your_password'
-DATABASE=mydb
 FILENAME=${DATABASE}.tar
 
 PGPASSWORD=${PASSWORD} pg_restore -h ${HOST} -p ${PORT} -U ${USERNAME} -d ${DATABASE} -C ${FILENAME} --no-password
