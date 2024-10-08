@@ -1,4 +1,4 @@
-# SQL Server Client Setup
+# MSSQL Client Setup
 
 - [Install the SQL Server command-line tools](https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-setup-tools)
 

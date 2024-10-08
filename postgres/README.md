@@ -1,7 +1,7 @@
 # PostgreSQL
 
 - [Backup and Restore](./backup-and-restore.md)
-- [CLI Client](./cli-client.md)
+- [Client Setup](./client-setup.md)
 - [Data Migrate](./data-migrate.md)
 - [Database and User](./database-and-user.md)
 - [Drop Database](./drop-database.md)

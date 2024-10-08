@@ -1,4 +1,4 @@
-# CLI Client
+# Postgres Client Setup
 
 ## Installation
 
@@ -23,7 +23,7 @@ sudo -i -u postgres
 # sudo --login --user postgres
 ```
 
-## Command format
+Command format
 
 ```bash
 PGPASSWORD=PASSWORD psql -h HOST -p PORT -U USERNAME -d DATABASE --no-password
