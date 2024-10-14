@@ -14,6 +14,11 @@ pg_dump -h HOST -p PORT -U USERNAME -f FILENAME DATABASE -Fc --password
 Example
 
 ```bash
+# sql format
+pg_dump -U postgres -f FILENAME.sql DATABASE
+```
+
+```bash
 # custom format
 pg_dump -U postgres -f FILENAME.dump DATABASE -Fc
 ```
@@ -75,7 +80,13 @@ pg_restore --help
 Example
 
 ```bash
-pg_restore -d mydb -U postgres -C mydb.tar
+# sql file
+psql -d DATABASE -U postgres < FILENAME.sql
+```
+
+```bash
+# tar file
+pg_restore -d DATABASE -U postgres -C FILENAME.tar
 ```
 
 Restore command
