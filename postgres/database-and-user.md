@@ -7,9 +7,9 @@ Update following values:
 - Database: `database_name`
 - Schema: `schema_name`
 
-## New Database
+## Database
 
-Create database
+### Create database
 
 ```sql
 CREATE DATABASE database_name
@@ -28,7 +28,9 @@ List database
 \list
 ```
 
-## New User
+## User
+
+### New User
 
 Create user
 
@@ -46,7 +48,24 @@ GRANT ALL PRIVILEGES ON DATABASE database_name TO user_name;
 GRANT ALL PRIVILEGES ON SCHEMA schema_name TO user_name;
 ```
 
-## Some Query
+### Delete User
+
+Revoke permission
+
+```sql
+ALTER USER user_name WITH NOSUPERUSER;
+REVOKE ALL PRIVILEGES ON DATABASE database_name FROM user_name;
+REVOKE ALL PRIVILEGES ON SCHEMA schema_name FROM user_name;
+```
+
+Delete user
+
+```sql
+DROP DATABASE IF EXISTS database_name;
+DROP USER IF EXISTS user_name;
+```
+
+## Queries
 
 List of roles
 
@@ -70,27 +89,4 @@ List tables
 
 ```psql
 \dt
-```
-
-## Remove User
-
-Revoke permission
-
-```sql
-ALTER USER user_name WITH NOSUPERUSER;
-REVOKE ALL PRIVILEGES ON DATABASE database_name FROM user_name;
-REVOKE ALL PRIVILEGES ON SCHEMA schema_name FROM user_name;
-```
-
-Delete user
-
-```sql
-DROP DATABASE IF EXISTS database_name;
-DROP USER IF EXISTS user_name;
-```
-
-## Delete Database
-
-```sql
-DROP DATABASE database_name;
 ```
