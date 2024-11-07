@@ -1,6 +1,12 @@
 # Database Server Setup
 
-- [Install SQL Server and create a database](https://learn.microsoft.com/en-us/sql/linux/quickstart-install-connect-ubuntu)
+- [Microsoft SQL Server for Windows](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
+- [Install SQL Server configuration for Ubuntu](https://learn.microsoft.com/en-us/sql/linux/quickstart-install-connect-ubuntu)
+
+## Windows
+
+- Download MSSQL [developer](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) version
+- Start SQL...-Dev.exe file > Select Basic > Install
 
 Check version
 
@@ -8,7 +14,9 @@ Check version
 dpkg -l | grep -i mssql-server
 ```
 
-## SQL Server Quickstart
+## Ubuntu
+
+### SQL Server Quickstart
 
 ```bash
 curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg

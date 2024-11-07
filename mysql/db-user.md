@@ -37,3 +37,7 @@ Free up memory
 ```sql
 FLUSH PRIVILEGES;
 ```
+
+## Reset Password
+
+- [Reset Root Password](https://dev.mysql.com/doc/refman/9.1/en/resetting-permissions.html)

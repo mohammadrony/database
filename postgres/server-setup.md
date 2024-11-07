@@ -16,6 +16,10 @@ sudo apt update; sudo apt -y upgrade
 sudo apt install -y postgresql-16
 ```
 
+```bash
+sudo apt-mark hold postgresql-16 postgresql-client-16 postgresql-client-common postgresql-common
+```
+
 ### Update configuration
 
 Allow external application connection
