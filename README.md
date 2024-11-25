@@ -10,3 +10,4 @@ DB Server
 Others
 
 - [GUI Clients](./gui-clients/)
+- [Guides](./guides/)
