@@ -46,6 +46,7 @@ Update permission
 ALTER DATABASE database_name OWNER TO user_name;
 GRANT ALL PRIVILEGES ON DATABASE database_name TO user_name;
 GRANT ALL PRIVILEGES ON SCHEMA schema_name TO user_name;
+-- GRANT ALL PRIVILEGES ON SCHEMA public TO user_name;
 ```
 
 ### Delete User
@@ -56,6 +57,7 @@ Revoke permission
 ALTER USER user_name WITH NOSUPERUSER;
 REVOKE ALL PRIVILEGES ON DATABASE database_name FROM user_name;
 REVOKE ALL PRIVILEGES ON SCHEMA schema_name FROM user_name;
+-- REVOKE ALL PRIVILEGES ON SCHEMA public FROM user_name;
 ```
 
 Delete user
