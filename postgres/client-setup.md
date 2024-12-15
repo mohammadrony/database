@@ -5,7 +5,7 @@
 Ubuntu
 
 ```bash
-sudo apt-get install -y postgresql-client
+sudo apt install -y postgresql-client
 ```
 
 Amazon EC2 2023

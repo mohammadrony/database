@@ -58,7 +58,7 @@ dpkg -l | grep postgres
 ```
 
 ```bash
-sudo apt-get --purge remove postgresql ...
+sudo apt remove --purge postgresql ...
 ```
 
 ```bash

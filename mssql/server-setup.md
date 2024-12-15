@@ -32,6 +32,8 @@ Start service port
 
 ## Ubuntu
 
+- [How to install SQL Server 2022 on Ubuntu Server 24.04 LTS](https://learn.microsoft.com/en-us/answers/questions/1693491/how-to-install-sql-server-2022-on-ubuntu-server-24)
+
 ### SQL Server Quickstart
 
 Add repository
@@ -44,11 +46,17 @@ curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmo
 curl -fsSL https://packages.microsoft.com/config/ubuntu/22.04/mssql-server-2022.list | sudo tee /etc/apt/sources.list.d/mssql-server-2022.list
 ```
 
+```bash
+# Ubuntu 24
+curl -LO http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/libldap-2.5-0_2.5.18+dfsg-0ubuntu0.22.04.1_amd64.deb
+sudo apt install -y ./libldap-2.5-0_2.5.18+dfsg-0ubuntu0.22.04.1_amd64.deb
+```
+
 Install mssql server
 
 ```bash
-sudo apt-get update
-sudo apt-get install -y mssql-server
+sudo apt update
+sudo apt install -y mssql-server
 ```
 
 Configure sa user
