@@ -2,12 +2,12 @@
 
 DB Server
 
-- [MSSQL](./mssql/)
-- [MySQL](./mysql/)
-- [Oracle](./oracle/)
-- [PostgreSQL](./postgres/)
+- [MSSQL](./mssql/README.md)
+- [MySQL](./mysql/README.md)
+- [Oracle](./oracle/README.md)
+- [PostgreSQL](./postgres/README.md)
 
 Others
 
-- [GUI Clients](./gui-clients/)
-- [Guides](./guides/)
+- [GUI Clients](./gui-clients/README.md)
+- [Guides](./guides/README.md)
