@@ -13,11 +13,11 @@ Update following values:
 sudo sh -c 'echo "deb [arch=amd64] http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
 sudo wget -O /etc/apt/trusted.gpg.d/postgresql.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
 sudo apt update; sudo apt -y upgrade
-sudo apt install -y postgresql-16
+sudo apt install -y postgresql-17
 ```
 
 ```bash
-sudo apt-mark hold postgresql-16 postgresql-client-16 postgresql-client-common postgresql-common
+sudo apt-mark hold postgresql-17 postgresql-client-17 postgresql-client-common postgresql-common
 ```
 
 ### Update configuration
@@ -25,12 +25,12 @@ sudo apt-mark hold postgresql-16 postgresql-client-16 postgresql-client-common p
 Allow external application connection
 
 ```bash
-sudo cp /etc/postgresql/16/main/postgresql.conf /etc/postgresql/16/main/postgresql.conf.orig
-sudo vi /etc/postgresql/16/main/postgresql.conf
+sudo cp /etc/postgresql/17/main/postgresql.conf /etc/postgresql/17/main/postgresql.conf.orig
+sudo vi /etc/postgresql/17/main/postgresql.conf
 ```
 
 ```conf
-data_directory = '/var/lib/postgresql/16/main'
+data_directory = '/var/lib/postgresql/17/main'
 listen_addresses = '*'
 max_connections = 100
 port = 5432
@@ -39,14 +39,14 @@ port = 5432
 Or
 
 ```bash
-sudo sed -i "s/#listen_addresses.*/listen_addresses = '*'/" /etc/postgresql/16/main/postgresql.conf
+sudo sed -i "s/#listen_addresses.*/listen_addresses = '*'/" /etc/postgresql/17/main/postgresql.conf
 ```
 
 Allow other external clients
 
 ```bash
-sudo cp /etc/postgresql/16/main/pg_hba.conf /etc/postgresql/16/main/pg_hba.conf.orig
-sudo vi /etc/postgresql/16/main/pg_hba.conf
+sudo cp /etc/postgresql/17/main/pg_hba.conf /etc/postgresql/17/main/pg_hba.conf.orig
+sudo vi /etc/postgresql/17/main/pg_hba.conf
 ```
 
 ```conf
@@ -56,7 +56,7 @@ host    all             all             0.0.0.0/0               md5
 Or
 
 ```bash
-sudo tee -a /etc/postgresql/16/main/pg_hba.conf << EOF
+sudo tee -a /etc/postgresql/17/main/pg_hba.conf << EOF
 host    all             all             0.0.0.0/0               md5
 EOF
 ```
@@ -101,5 +101,5 @@ GRANT ALL PRIVILEGES ON SCHEMA schema_name TO user_name;
 ### Remove postgresql packages
 
 ```bash
-sudo apt purge -y postgresql-16 postgresql-client-16
+sudo apt purge -y postgresql-17 postgresql-client-17
 ```
