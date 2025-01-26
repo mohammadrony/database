@@ -44,16 +44,16 @@ Login with SQL Developer
 
 ## SQL commands
 
-List Users
+### List Users
 
 ```sql
 SELECT * FROM DBA_USERS;
-SELECT * FROM DBA_USERS ORDER BY CREATED;
+-- SELECT * FROM DBA_USERS ORDER BY CREATED;
 ```
 
 ```sql
 SELECT * FROM ALL_USERS;
-SELECT * FROM ALL_USERS ORDER BY CREATED;
+-- SELECT * FROM ALL_USERS ORDER BY CREATED;
 ```
 
 Current User
@@ -62,30 +62,64 @@ Current User
 SELECT * FROM USER_USERS;
 ```
 
-Create User
+### Create User
+
+CDB user
 
 ```sql
+ALTER SESSION SET CONTAINER = CDB$ROOT;
+CREATE USER c##username IDENTIFIED BY "password";
+```
+
+PDB list
+
+```sql
+SHOW PDBS;
+```
+
+PDB user
+
+```sql
+ALTER SESSION SET CONTAINER = pdb_name;
 CREATE USER username IDENTIFIED BY "password";
 ```
 
-Update User
+### Update User
+
+User password
+
+```sql
+ALTER USER c##username IDENTIFIED BY "password";
+```
 
 ```sql
 ALTER USER username IDENTIFIED BY "password";
 ```
 
-Update sys password
+Grant permission
+
+```sql
+GRANT CREATE SESSION TO c##username;
+GRANT ALL PRIVILEGES TO c##username;
+```
+
+```sql
+GRANT CREATE SESSION TO username;
+GRANT ALL PRIVILEGES TO username;
+```
+
+### Change Password
+
+SYS user
 
 ```sql
 ALTER USER SYS IDENTIFIED BY "password";
-ALTER USER SYSTEM IDENTIFIED BY "password";
+-- ALTER USER SYSTEM IDENTIFIED BY "password";
 ```
 
-See User permissions
+## Get Permissions
 
 ```sql
-SELECT * FROM ALL_TAB_PRIVS WHERE GRANTEE = 'USER';
-SELECT * FROM ALL_SYS_PRIVS WHERE GRANTEE = 'USER';
+SELECT * FROM ALL_TAB_PRIVS WHERE GRANTEE = 'username';
+SELECT * FROM ALL_SYS_PRIVS WHERE GRANTEE = 'username';
 ```
-
-- DB User expiry date?
