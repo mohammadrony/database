@@ -1,4 +1,4 @@
-# Oracle Database Server Setup
+# Database Server Setup
 
 ## Install Latest Database Server
 

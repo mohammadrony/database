@@ -1,14 +1,18 @@
-# Database User Management
+# User Management
 
-## SQLPlus as Admin
+## SQLPlus
 
 ```bash
 sqlplus / as sysdba
 ```
 
-## SQL Developer as Admin
+```sql
+sqlplus username/password@database
+```
 
-Login with SQL Developer
+## SQL Developer
+
+Login as admin
 
 - Open Oracle SQL Developer
 - New Database Connection
@@ -21,15 +25,7 @@ Login with SQL Developer
 - Service name: `orclpdb`
 - Test and Connect
 
-## SQLPlus as User
-
-```sql
-sqlplus username/password@database
-```
-
-## SQL Developer as User
-
-Login with SQL Developer
+Login as user
 
 - Open Oracle SQL Developer
 - New Database Connection
@@ -42,7 +38,7 @@ Login with SQL Developer
 - Service name: `orclpdb`
 - Test and Connect
 
-## SQL commands
+## Commands
 
 ### List Users
 
@@ -68,7 +64,8 @@ CDB user
 
 ```sql
 ALTER SESSION SET CONTAINER = CDB$ROOT;
-CREATE USER c##username IDENTIFIED BY "password";
+ALTER SESSION SET "_ORACLE_SCRIPT"=true;
+CREATE USER username IDENTIFIED BY "password";
 ```
 
 PDB list
@@ -89,19 +86,10 @@ CREATE USER username IDENTIFIED BY "password";
 User password
 
 ```sql
-ALTER USER c##username IDENTIFIED BY "password";
-```
-
-```sql
 ALTER USER username IDENTIFIED BY "password";
 ```
 
 Grant permission
-
-```sql
-GRANT CREATE SESSION TO c##username;
-GRANT ALL PRIVILEGES TO c##username;
-```
 
 ```sql
 GRANT CREATE SESSION TO username;
@@ -117,9 +105,8 @@ ALTER USER SYS IDENTIFIED BY "password";
 -- ALTER USER SYSTEM IDENTIFIED BY "password";
 ```
 
-## Get Permissions
+Other user
 
 ```sql
-SELECT * FROM ALL_TAB_PRIVS WHERE GRANTEE = 'username';
-SELECT * FROM ALL_SYS_PRIVS WHERE GRANTEE = 'username';
+ALTER USER username IDENTIFIED BY "password";
 ```

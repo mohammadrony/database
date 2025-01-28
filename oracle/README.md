@@ -1,6 +1,6 @@
 # Oracle Database
 
-- [Database Backup and Restore](./backup-and-restore.md)
+- [Backup and Restore](./backup-and-restore.md)
 - [Cleanup Space](./cleanup.md)
 - [Setup Oracle DB client](./client-setup.md)
 - [Database Configuration](./database.md)
@@ -8,6 +8,6 @@
 - [Index](./index.md)
 - [Related Issues](./issues.md)
 - [Resources](./resources.md)
-- [Oracle Database Server Setup](./server-setup.md)
+- [Database Server Setup](./server-setup.md)
 - [Delete Session Lock](./session-lock.md)
 - [Update Database Files](./update-db-file.md)

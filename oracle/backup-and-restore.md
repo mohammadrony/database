@@ -1,4 +1,4 @@
-# Database Backup and Restore
+# Backup and Restore
 
 ## Backup Database
 
