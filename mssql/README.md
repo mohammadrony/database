@@ -9,6 +9,7 @@
 - [Database Location](./db-location.md)
 - [Database User](./db-user.md)
 - [Grafana](./grafana.md)
+- [Guide](./guide.md)
 - [Cleanup Database logs](./log-cleanup.md)
 - [Database Mirroring](./mirroring.md)
 - [RDS Backup and Restore](./rds-backup-restore.md)

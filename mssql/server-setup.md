@@ -7,12 +7,18 @@
 
 ### Install Package
 
-- Download MSSQL [developer](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) version
+- Download MSSQL [developer version](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
 - Start SQL...-Dev.exe file > Select Basic > Install
 
 ### Open Database Port
 
-Add firewall rule
+Enable connecting ip address
+
+- Start Menu > SQL Server Configuration Manager
+- SQL Server Network Configuration > Protocols for MSSQLSERVER > Enable TCP/IP Protocol
+- SQL Server Services > SQL Server > Restart Service
+
+Create firewall rule
 
 - Open Windows Firewall > Advanced Settings > Inbound Rules
 - New Rule to allow TCP Port 1433
@@ -23,12 +29,6 @@ Enable user authentication
 - SQL Server and Windows Authentication mode (Enable)
 - Server Properties > Connections > Allow Remote Connections
 - Security > Create login > User Mapping > Permissions
-
-Start service port
-
-- Start Menu > SQL Server Configuration Manager >  SQL Server Network Configuration
-- Protocols for MSSQLSERVER > Enable TCP/IP Protocol
-- Start Menu > Services > Restart SQL Server
 
 ## Ubuntu
 
