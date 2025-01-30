@@ -61,6 +61,13 @@ host    all             all             0.0.0.0/0               md5
 EOF
 ```
 
+Update firewall
+
+```bash
+sudo ufw allow 5432/tcp
+# sudo systemctl disable --now ufw
+```
+
 Restart service
 
 ```bash
